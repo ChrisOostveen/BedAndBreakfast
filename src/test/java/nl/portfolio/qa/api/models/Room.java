@@ -1,18 +1,20 @@
 package nl.portfolio.qa.api.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public record Room(
         Integer      roomid,
-        String       roomname,
+        String       roomName,
         String       type,
         boolean      accessible,
         String       image,
         String       description,
         List<String> features,
-        int          roomprice
+        int          roomPrice
 ) {
     public static Room createDefault(String roomName, int price) {
         return new Room(

@@ -1,5 +1,6 @@
 package nl.portfolio.qa.ui;
 
+import com.microsoft.playwright.APIRequestContext;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
@@ -8,7 +9,9 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.Tracing;
 import nl.portfolio.qa.config.ConfigReader;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class PlaywrightManager {
 
@@ -18,12 +21,21 @@ public class PlaywrightManager {
     private Page page;
 
     public void startBrowser() {
+        if (context != null) {
+            return;
+        }
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions()
-                        .setHeadless(ConfigReader.isHeadless())
-                        .setSlowMo(ConfigReader.getSlowMo())
-        );
+
+        BrowserType.LaunchOptions launchOptions = new BrowserType.LaunchOptions()
+                .setHeadless(ConfigReader.isHeadless())
+                .setSlowMo(ConfigReader.getSlowMo());
+
+        Path systemChromium = Paths.get("/usr/bin/chromium");
+        if (Files.exists(systemChromium)) {
+            launchOptions.setExecutablePath(systemChromium);
+        }
+
+        browser = playwright.chromium().launch(launchOptions);
         context = browser.newContext(
                 new Browser.NewContextOptions()
                         .setBaseURL(ConfigReader.getBaseUrl())
@@ -33,13 +45,21 @@ public class PlaywrightManager {
                 .setScreenshots(true)
                 .setSnapshots(true));
         page = context.newPage();
+        page.navigate("/");
     }
 
     public Page getPage() {
         if (page == null) {
-            throw new IllegalStateException("Playwright Page has not been initialized. Ensure @ui or @hybrid tag is present.");
+            startBrowser();
         }
         return page;
+    }
+
+    public APIRequestContext getApiRequestContext() {
+        if (context == null) {
+            startBrowser();
+        }
+        return context.request();
     }
 
     public byte[] takeScreenshot() {
@@ -57,12 +77,16 @@ public class PlaywrightManager {
                 context.tracing().stop();
             }
             context.close();
+            context = null;
         }
         if (browser != null) {
             browser.close();
+            browser = null;
         }
         if (playwright != null) {
             playwright.close();
+            playwright = null;
         }
+        page = null;
     }
 }
