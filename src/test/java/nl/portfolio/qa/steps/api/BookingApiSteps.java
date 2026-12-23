@@ -11,6 +11,7 @@ import nl.portfolio.qa.api.models.BookingDates;
 import nl.portfolio.qa.api.models.BookingRequest;
 import nl.portfolio.qa.api.models.Room;
 import nl.portfolio.qa.context.ScenarioContext;
+import nl.portfolio.qa.utils.AssertionAudit;
 
 import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
@@ -47,16 +48,19 @@ public class BookingApiSteps {
 
     @Then("the API response status code should be {int}")
     public void verifyStatusCode(int expectedStatusCode) {
-        assertThat(scenarioContext.getLastStatusCode())
-                .as("Unexpected HTTP status code. Response body: %s", scenarioContext.getLastResponseBody())
-                .isEqualTo(expectedStatusCode);
+        AssertionAudit.assertEqualsWithAudit(
+                "HTTP Status Code",
+                expectedStatusCode,
+                scenarioContext.getLastStatusCode()
+        );
     }
 
     @Then("an authentication token should be returned")
     public void verifyAuthTokenReturned() {
-        assertThat(scenarioContext.getAuthToken())
-                .as("Expected non-blank auth token in ScenarioContext")
-                .isNotBlank();
+        AssertionAudit.assertNotBlankWithAudit(
+                "Admin Auth Token",
+                scenarioContext.getAuthToken()
+        );
     }
 
     @Given("an authenticated admin has created a test room")
@@ -70,6 +74,7 @@ public class BookingApiSteps {
                 .isIn(200, 201);
         assertThat(roomResult.body()).isNotNull();
         this.activeRoomId = roomResult.body().roomid();
+        AssertionAudit.assertInWithAudit("Create Room HTTP Status", java.util.List.of(200, 201), roomResult.statusCode());
     }
 
     @Given("a booking exists for that room from {int} days from now for {int} nights")
@@ -89,6 +94,7 @@ public class BookingApiSteps {
 
         var bookingResult = bookingClient.createBooking(request);
         assertThat(bookingResult.statusCode()).isIn(200, 201);
+        AssertionAudit.assertInWithAudit("Create Room HTTP Status", java.util.List.of(200, 201), bookingResult.statusCode());
     }
 
     @When("a guest attempts to book the same room for overlapping dates")

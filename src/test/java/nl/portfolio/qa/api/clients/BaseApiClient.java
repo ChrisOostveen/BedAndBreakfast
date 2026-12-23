@@ -2,6 +2,7 @@ package nl.portfolio.qa.api.clients;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import io.qameta.allure.Allure;
 import nl.portfolio.qa.config.ConfigReader;
 import nl.portfolio.qa.context.ScenarioContext;
 import org.springframework.http.HttpStatusCode;
@@ -38,18 +39,23 @@ public abstract class BaseApiClient {
     }
 
     protected <T> ApiResult<T> post(String uri, Object body, Class<T> responseType) {
-        byte[] payload = toJson(body).getBytes(StandardCharsets.UTF_8);
+        String requestJson = toJson(body);
+        byte[] payload = requestJson.getBytes(StandardCharsets.UTF_8);
+
         ResponseEntity<String> response = restClient.post()
                 .uri(uri)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(payload)
                 .retrieve()
                 .toEntity(String.class);
-        return toApiResult(response, responseType);
+
+        return toApiResult("POST", uri, requestJson, response, responseType);
     }
 
     protected <T> ApiResult<T> postWithAuth(String uri, Object body, Class<T> responseType) {
-        byte[] payload = toJson(body).getBytes(StandardCharsets.UTF_8);
+        String requestJson = toJson(body);
+        byte[] payload = requestJson.getBytes(StandardCharsets.UTF_8);
+
         ResponseEntity<String> response = restClient.post()
                 .uri(uri)
                 .header("Cookie", "token=" + scenarioContext.getAuthToken())
@@ -57,7 +63,8 @@ public abstract class BaseApiClient {
                 .body(payload)
                 .retrieve()
                 .toEntity(String.class);
-        return toApiResult(response, responseType);
+
+        return toApiResult("POST", uri, requestJson, response, responseType);
     }
 
     protected <T> ApiResult<T> get(String uri, Class<T> responseType) {
@@ -65,7 +72,8 @@ public abstract class BaseApiClient {
                 .uri(uri)
                 .retrieve()
                 .toEntity(String.class);
-        return toApiResult(response, responseType);
+
+        return toApiResult("GET", uri, null, response, responseType);
     }
 
     protected <T> ApiResult<T> getWithAuth(String uri, Class<T> responseType) {
@@ -74,7 +82,8 @@ public abstract class BaseApiClient {
                 .header("Cookie", "token=" + scenarioContext.getAuthToken())
                 .retrieve()
                 .toEntity(String.class);
-        return toApiResult(response, responseType);
+
+        return toApiResult("GET", uri, null, response, responseType);
     }
 
     protected ApiResult<Void> deleteWithAuth(String uri) {
@@ -83,7 +92,8 @@ public abstract class BaseApiClient {
                 .header("Cookie", "token=" + scenarioContext.getAuthToken())
                 .retrieve()
                 .toEntity(String.class);
-        return toApiResult(response, Void.class);
+
+        return toApiResult("DELETE", uri, null, response, Void.class);
     }
 
     protected String toJson(Object payload) {
@@ -94,12 +104,20 @@ public abstract class BaseApiClient {
         }
     }
 
-    protected <T> ApiResult<T> toApiResult(ResponseEntity<String> response, Class<T> responseType) {
+    protected <T> ApiResult<T> toApiResult(
+            String method,
+            String uri,
+            String requestBody,
+            ResponseEntity<String> response,
+            Class<T> responseType
+    ) {
         int status = response.getStatusCode().value();
         String rawBody = response.getBody() != null ? response.getBody() : "";
 
         scenarioContext.setLastStatusCode(status);
         scenarioContext.setLastResponseBody(rawBody);
+
+        attachExchangeToAllure(method, uri, requestBody, status, rawBody);
 
         T parsed = null;
         if (response.getStatusCode().is2xxSuccessful() && !rawBody.isBlank() && responseType != Void.class) {
@@ -110,5 +128,20 @@ public abstract class BaseApiClient {
             }
         }
         return new ApiResult<>(status, rawBody, parsed);
+    }
+
+    private void attachExchangeToAllure(String method, String uri, String requestBody, int status, String responseBody) {
+        String sanitizedRequest = (requestBody == null || requestBody.isBlank())
+                ? "(none)"
+                : requestBody.replaceAll("\"password\"\\s*:\\s*\"[^\"]*\"", "\"password\":\"***\"");
+
+        String formattedResponse = responseBody.isBlank() ? "(empty body)" : responseBody;
+
+        String transcript = String.format(
+                "REQUEST:  %s %s%nPayload:  %s%n%nRESPONSE: HTTP %d%nBody:     %s",
+                method, uri, sanitizedRequest, status, formattedResponse
+        );
+
+        Allure.addAttachment(method + " " + uri + " -> HTTP " + status, "text/plain", transcript);
     }
 }

@@ -28,7 +28,12 @@ public class AuthClient extends BaseApiClient {
                 .retrieve()
                 .toEntity(String.class);
 
-        ApiResult<AuthResponse> result = toApiResult(response, AuthResponse.class);
+        ApiResult<AuthResponse> result = toApiResult(
+                "POST",
+                "/api/auth/login",
+                toJson(new AuthRequest(username, password)),
+                response,
+                AuthResponse.class);
 
         String token = extractTokenFromSetCookie(response.getHeaders());
         if (token == null && result.body() != null) {
