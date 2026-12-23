@@ -1,0 +1,48 @@
+services:
+  rbp-auth:
+    image: mwinteringham/restfulbookerplatform_auth:2.2
+    ports:
+      - "3004:3004"
+
+  rbp-booking:
+    image: mwinteringham/restfulbookerplatform_booking:2.2
+    environment:
+      - authDomain=rbp-auth
+      - messageDomain=rbp-message
+    ports:
+      - "3000:3000"
+
+  rbp-room:
+    image: mwinteringham/restfulbookerplatform_room:2.2
+    environment:
+      - authDomain=rbp-auth
+    ports:
+      - "3001:3001"
+
+  rbp-branding:
+    image: mwinteringham/restfulbookerplatform_branding:2.2
+    environment:
+      - authDomain=rbp-auth
+    ports:
+      - "3002:3002"
+
+  rbp-message:
+    image: mwinteringham/restfulbookerplatform_message:2.2
+    environment:
+      - authDomain=rbp-auth
+    ports:
+      - "3006:3006"
+
+  rbp-report:
+    image: mwinteringham/restfulbookerplatform_report:2.2
+    environment:
+      - authDomain=rbp-auth
+      - bookingDomain=rbp-booking
+      - roomDomain=rbp-room
+    ports:
+      - "3005:3005"
+
+  rbp-assets:
+    image: mwinteringham/restfulbookerplatform_assets:2.2
+    ports:
+      - "8080:80"
