@@ -1,7 +1,7 @@
 # Shady Meadows B&B — Full-Stack Test Automation Framework
 
 [![Automated Test Suite](https://github.com<YOUR-GITHUB-USERNAME>/<YOUR-REPO-NAME>/actions/workflows/ci-tests.yml/badge.svg)](https://github.com<YOUR-GITHUB-USERNAME>/<YOUR-REPO-NAME>/actions/workflows/ci-tests.yml)
-[![Live Allure Report](https://img.shields.io/badge/Allure_Report-View_Latest_Run-brightgreen)](https://chrisoostveen.github.io/BedAndBreakfast/)
+[![Live Allure Report](https://img.shields.io/badge/Allure_Report-View_Latest_Run-brightgreen)](https://chrisoostveen.github.io/BedAndBreakfast/allure-maven.html)
 
 A code-first, full-stack test automation framework built in **Java 25** validating the **Restful-Booker-Platform** (Shady Meadows B&B) across its REST microservices and React/Next.js web interfaces.
 
