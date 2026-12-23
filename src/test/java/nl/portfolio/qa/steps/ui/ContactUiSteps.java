@@ -4,8 +4,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import nl.portfolio.qa.ui.pages.HomePage;
-
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import nl.portfolio.qa.utils.AssertionAudit;
 
 public class ContactUiSteps {
 
@@ -33,6 +32,10 @@ public class ContactUiSteps {
 
     @Then("a confirmation message thanking {string} should be displayed")
     public void confirmationMessageDisplayed(String guestName) {
-        assertThat(homePage.getContactConfirmationHeading(guestName)).isVisible();
+        AssertionAudit.assertElementVisibleWithAudit(
+                "Contact Confirmation Heading",
+                "Thanks for getting in touch " + guestName,
+                homePage.getContactConfirmationHeading(guestName)
+        );
     }
 }

@@ -9,8 +9,8 @@ import nl.portfolio.qa.api.clients.RoomClient;
 import nl.portfolio.qa.api.models.Room;
 import nl.portfolio.qa.ui.pages.AdminLoginPage;
 import nl.portfolio.qa.ui.pages.AdminRoomsPage;
+import nl.portfolio.qa.utils.AssertionAudit;
 
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class RoomHybridSteps {
@@ -47,6 +47,10 @@ public class RoomHybridSteps {
 
     @Then("room {string} should be listed in the Admin rooms overview")
     public void roomListedInAdminOverview(String roomName) {
-        assertThat(adminRoomsPage.getRoomRowByName(roomName)).isVisible();
+        AssertionAudit.assertElementVisibleWithAudit(
+                "Admin Room Listing Row",
+                "Room row containing '" + roomName + "'",
+                adminRoomsPage.getRoomRowByName(roomName)
+        );
     }
 }

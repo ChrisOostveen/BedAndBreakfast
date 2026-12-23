@@ -13,18 +13,26 @@ public class HomePage extends BasePage {
 
     public void open() {
         navigateTo("/");
+        flushActionLogToAllure("Open Home Page");
     }
 
     public void submitContactInquiry(String name, String email, String phone, String subject, String message) {
-        page.getByTestId("ContactName").fill(name);
-        page.getByTestId("ContactEmail").fill(email);
-        page.getByTestId("ContactPhone").fill(phone);
-        page.getByTestId("ContactSubject").fill(subject);
-        page.getByTestId("ContactDescription").fill(message);
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")).click();
+        fillField(page.getByTestId("ContactName"), "Contact Name [ContactName]", name);
+        fillField(page.getByTestId("ContactEmail"), "Contact Email [ContactEmail]", email);
+        fillField(page.getByTestId("ContactPhone"), "Contact Phone [ContactPhone]", phone);
+        fillField(page.getByTestId("ContactSubject"), "Contact Subject [ContactSubject]", subject);
+        fillField(page.getByTestId("ContactDescription"), "Contact Message [ContactDescription]", message);
+        clickElement(
+                page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")),
+                "Button 'Submit'"
+        );
+        flushActionLogToAllure("Submit Contact Inquiry");
     }
 
     public Locator getContactConfirmationHeading(String guestName) {
-        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Thanks for getting in touch " + guestName));
+        return page.getByRole(
+                AriaRole.HEADING,
+                new Page.GetByRoleOptions().setName("Thanks for getting in touch " + guestName)
+        );
     }
 }

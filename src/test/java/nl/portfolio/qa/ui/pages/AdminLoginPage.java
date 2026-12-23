@@ -1,6 +1,5 @@
 package nl.portfolio.qa.ui.pages;
 
-import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import nl.portfolio.qa.config.ConfigReader;
 import nl.portfolio.qa.ui.PlaywrightManager;
@@ -16,8 +15,12 @@ public class AdminLoginPage extends BasePage {
     }
 
     public void loginAsAdmin() {
-        page.getByPlaceholder("Enter username").fill(ConfigReader.get("admin.username"));
-        page.getByPlaceholder("Password").fill(ConfigReader.get("admin.password"));
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Login")).click();
+        fillField(page.getByPlaceholder("Enter username"), "Username [placeholder='Enter username']", ConfigReader.get("admin.username"));
+        fillField(page.getByPlaceholder("Password"), "Password [placeholder='Password']", ConfigReader.get("admin.password"));
+        clickElement(
+                page.getByRole(AriaRole.BUTTON, new com.microsoft.playwright.Page.GetByRoleOptions().setName("Login")),
+                "Button 'Login'"
+        );
+        flushActionLogToAllure("Admin Login");
     }
 }

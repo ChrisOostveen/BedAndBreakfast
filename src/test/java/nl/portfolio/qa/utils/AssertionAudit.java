@@ -40,4 +40,15 @@ public final class AssertionAudit {
         Allure.addAttachment("Assertion: " + checkName, "text/plain", details);
         assertThat(actual).as(checkName).isNotBlank();
     }
+
+    public static void assertElementVisibleWithAudit(String checkName, String expectedDescription, com.microsoft.playwright.Locator locator) {
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(locator).isVisible();
+        String actualText = locator.innerText().trim().replaceAll("\\s+", " ");
+        String details = String.format(
+                "Check:           %s%nExpected State:  Visible (%s)%nActual DOM Text: %s",
+                checkName, expectedDescription, actualText
+        );
+        Allure.addAttachment("UI Assertion: " + checkName, "text/plain", details);
+    }
+
 }
