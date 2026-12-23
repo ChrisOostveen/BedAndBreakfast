@@ -1,0 +1,38 @@
+package nl.portfolio.qa.steps.ui;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import nl.portfolio.qa.ui.pages.HomePage;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+public class ContactUiSteps {
+
+    private final HomePage homePage;
+
+    public ContactUiSteps(HomePage homePage) {
+        this.homePage = homePage;
+    }
+
+    @Given("a guest opens the Shady Meadows home page")
+    public void guestOpensHomePage() {
+        homePage.open();
+    }
+
+    @When("the guest submits a contact inquiry from {string} with subject {string}")
+    public void guestSubmitsContactInquiry(String guestName, String subject) {
+        homePage.submitContactInquiry(
+                guestName,
+                "willem.bakker@example.nl",
+                "06123456789",
+                subject,
+                "Hello, could you confirm availability for two adults next month?"
+        );
+    }
+
+    @Then("a confirmation message thanking {string} should be displayed")
+    public void confirmationMessageDisplayed(String guestName) {
+        assertThat(homePage.getContactConfirmationHeading(guestName)).isVisible();
+    }
+}
