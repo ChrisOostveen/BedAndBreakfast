@@ -47,18 +47,14 @@ jobs:
 
       - name: Generate Allure HTML Report
         if: always()
-        uses: simple-elf/allure-report-action@v1.7
-        id: allure-report
-        with:
-          allure_results: target/allure-results
-          allure_report: allure-report
-          gh_pages: gh-pages
-          allure_history: allure-history
+        run: |
+          npm install -g allure-commandline
+          allure generate target/allure-results -o allure-report --clean
 
       - name: Deploy Allure Report to GitHub Pages
         if: always() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: allure-report
-
+          publish_dir: ./allure-report
+          force_orphan: true
