@@ -16,12 +16,12 @@
 
         <!-- Core Dependency Versions -->
         <spring.version>7.0.12</spring.version>
-        <jackson.version>2.18.2</jackson.version>
+        <jackson.version>2.21.10</jackson.version>
         <playwright.version>1.65.2</playwright.version>
         <cucumber.version>7.34.9</cucumber.version>
-        <junit.jupiter.version>5.11.4</junit.jupiter.version>
-        <junit.platform.version>1.11.4</junit.platform.version>
-        <assertj.version>3.27.3</assertj.version>
+        <junit.jupiter.version>5.13.4</junit.jupiter.version>
+        <junit.platform.version>1.13.4</junit.platform.version>
+        <assertj.version>3.27.7</assertj.version>
         <allure.version>2.35.6</allure.version>
         <aspectj.version>1.9.27</aspectj.version>
         <slf4j.version>2.0.16</slf4j.version>
