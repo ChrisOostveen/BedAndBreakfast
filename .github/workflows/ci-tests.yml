@@ -43,7 +43,7 @@ jobs:
           mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps chromium"
 
       - name: Execute Cucumber Test Suite (@api, @ui, @hybrid)
-        run: mvn test
+        run: mvn test -e
 
       - name: Generate Allure HTML Report
         if: always()
