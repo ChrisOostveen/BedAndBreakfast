@@ -49,7 +49,7 @@ jobs:
         if: always()
         run: |
           npm install -g allure-commandline
-          allure generate target/allure-results -o allure-report --clean
+          allure generate allure-results -o allure-report --clean
 
       - name: Deploy Allure Report to GitHub Pages
         if: always() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
