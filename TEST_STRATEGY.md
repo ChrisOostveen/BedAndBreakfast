@@ -73,6 +73,11 @@ Tests are categorized using Cucumber tags to support tiered feedback loops:
 ### Environment Configuration
 The target environment is externalized via `config.properties` and overridable via Maven CLI (`-Dbase.url=...`), allowing seamless switching between the public sandbox (`https://automationintesting.online`) and a local/CI Docker instance (`http://localhost:8080`).
 
+### Concurrency, Thread Safety & Execution Strategy
+
+* **Intentional Sequential Execution:** With a focused 10-scenario suite executing in seconds, tests run sequentially by default. Enabling parallel workers at this scale adds configuration complexity without meaningful CI time savings, and avoids artificial race conditions on shared storefront views (such as asserting room categories on the public landing page).
+* **Parallel-Ready Architecture:** Every scenario receives isolated instances of `ScenarioContext`, `PlaywrightManager` (`BrowserContext`), and Spring `RestClient` wrappers via Cucumber PicoContainer constructor injection—with zero `static` mutable state. If the suite scales to 100+ scenarios, parallel execution can be enabled via `junit-platform.properties` (`cucumber.execution.parallel.enabled=true`) with minimal refactoring.
+
 ---
 
 ## 7. Failure Diagnostics & Observability
