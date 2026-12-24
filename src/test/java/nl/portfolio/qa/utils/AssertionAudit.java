@@ -51,4 +51,12 @@ public final class AssertionAudit {
         Allure.addAttachment("UI Assertion: " + checkName, "text/plain", details);
     }
 
+    public static void assertElementHiddenWithAudit(String checkName, String expectedDescription, com.microsoft.playwright.Locator locator) {
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(locator).isHidden();
+        String details = String.format(
+                "Check:          %s%nExpected State: Hidden (%s)%nActual State:   Hidden (0 visible matches)",
+                checkName, expectedDescription
+        );
+        Allure.addAttachment("UI Assertion: " + checkName, "text/plain", details);
+    }
 }

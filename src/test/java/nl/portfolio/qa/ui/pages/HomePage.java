@@ -35,4 +35,20 @@ public class HomePage extends BasePage {
                 new Page.GetByRoleOptions().setName("Thanks for getting in touch " + guestName)
         );
     }
+
+    public void submitEmptyContactInquiry() {
+        clickElement(
+                page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Submit")),
+                "Button 'Submit' (empty form)"
+        );
+        flushActionLogToAllure("Submit Empty Contact Inquiry");
+    }
+
+    public Locator getContactValidationAlert() {
+        return page.locator(".alert.alert-danger").first();
+    }
+
+    public Locator getRoomDescriptionText(String description) {
+        return page.getByText(description).first();
+    }
 }

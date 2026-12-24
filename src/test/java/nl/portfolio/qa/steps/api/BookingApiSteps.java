@@ -41,28 +41,6 @@ public class BookingApiSteps {
         this.bookingClient = bookingClient;
     }
 
-    @When("the admin logs in via API with valid credentials")
-    public void adminLogsInWithValidCredentials() {
-        authClient.loginAsAdmin();
-    }
-
-    @Then("the API response status code should be {int}")
-    public void verifyStatusCode(int expectedStatusCode) {
-        AssertionAudit.assertEqualsWithAudit(
-                "HTTP Status Code",
-                expectedStatusCode,
-                scenarioContext.getLastStatusCode()
-        );
-    }
-
-    @Then("an authentication token should be returned")
-    public void verifyAuthTokenReturned() {
-        AssertionAudit.assertNotBlankWithAudit(
-                "Admin Auth Token",
-                scenarioContext.getAuthToken()
-        );
-    }
-
     @Given("an authenticated admin has created a test room")
     public void authenticatedAdminCreatesTestRoom() {
         authClient.loginAsAdmin();
@@ -97,6 +75,11 @@ public class BookingApiSteps {
         AssertionAudit.assertInWithAudit("Create Room HTTP Status", java.util.List.of(200, 201), bookingResult.statusCode());
     }
 
+    @When("the admin logs in via API with valid credentials")
+    public void adminLogsInWithValidCredentials() {
+        authClient.loginAsAdmin();
+    }
+
     @When("a guest attempts to book the same room for overlapping dates")
     public void guestAttemptsOverlappingBooking() {
         BookingRequest overlappingRequest = new BookingRequest(
@@ -110,5 +93,36 @@ public class BookingApiSteps {
         );
 
         bookingClient.createBooking(overlappingRequest);
+    }
+
+    @When("a guest submits a booking with missing firstname and invalid email")
+    public void guestSubmitsInvalidBooking() {
+        BookingRequest invalidRequest = new BookingRequest(
+                activeRoomId,
+                "",
+                "de Vries",
+                false,
+                new BookingDates(LocalDate.now().plusDays(15), LocalDate.now().plusDays(17)),
+                "not-an-email",
+                "123"
+        );
+        bookingClient.createBooking(invalidRequest);
+    }
+
+    @Then("the API response status code should be {int}")
+    public void verifyStatusCode(int expectedStatusCode) {
+        AssertionAudit.assertEqualsWithAudit(
+                "HTTP Status Code",
+                expectedStatusCode,
+                scenarioContext.getLastStatusCode()
+        );
+    }
+
+    @Then("an authentication token should be returned")
+    public void verifyAuthTokenReturned() {
+        AssertionAudit.assertNotBlankWithAudit(
+                "Admin Auth Token",
+                scenarioContext.getAuthToken()
+        );
     }
 }

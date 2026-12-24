@@ -30,6 +30,11 @@ public class ContactUiSteps {
         );
     }
 
+    @When("the guest submits the contact form without filling in any fields")
+    public void guestSubmitsEmptyContactForm() {
+        homePage.submitEmptyContactInquiry();
+    }
+
     @Then("a confirmation message thanking {string} should be displayed")
     public void confirmationMessageDisplayed(String guestName) {
         AssertionAudit.assertElementVisibleWithAudit(
@@ -38,4 +43,23 @@ public class ContactUiSteps {
                 homePage.getContactConfirmationHeading(guestName)
         );
     }
+
+    @Then("validation error messages should be displayed on the contact form")
+    public void validationErrorsDisplayedOnContactForm() {
+        AssertionAudit.assertElementVisibleWithAudit(
+                "Contact Form Validation Alert",
+                "Validation error messages visible",
+                homePage.getContactValidationAlert()
+        );
+    }
+
+    @Then("the room description {string} should be visible to guests")
+    public void roomDescriptionVisibleToGuests(String description) {
+        AssertionAudit.assertElementVisibleWithAudit(
+                "Guest Storefront Room Description",
+                description,
+                homePage.getRoomDescriptionText(description)
+        );
+    }
+
 }

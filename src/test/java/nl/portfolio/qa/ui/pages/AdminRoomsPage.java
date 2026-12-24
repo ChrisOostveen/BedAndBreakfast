@@ -14,4 +14,10 @@ public class AdminRoomsPage extends BasePage {
                 new Locator.FilterOptions().setHasText(roomName)
         );
     }
+
+    public void refreshRoomsView() {
+        page.reload();
+        recordAction("RELOAD", "/admin", page.url());
+        flushActionLogToAllure("Reload Admin Rooms View");
+    }
 }
