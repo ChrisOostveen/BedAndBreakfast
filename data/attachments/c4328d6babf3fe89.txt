@@ -1,0 +1,3 @@
+Check:    Inquiry Sender Name
+Expected: Lotte Janssen
+Actual:   Lotte Janssen

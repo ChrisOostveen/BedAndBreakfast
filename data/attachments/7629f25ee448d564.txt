@@ -1,0 +1,3 @@
+Check:           Guest Storefront Room Card
+Expected State:  Visible (Suite room card)
+Actual DOM Text: Suite Etiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex. Radio WiFi Safe £225 per night Book now

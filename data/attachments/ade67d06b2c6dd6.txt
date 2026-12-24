@@ -1,0 +1,3 @@
+Check:           Contact Confirmation Heading
+Expected State:  Visible (Thanks for getting in touch Willem Bakker)
+Actual DOM Text: Thanks for getting in touch Willem Bakker!

@@ -1,0 +1,5 @@
+REQUEST:  POST /api/room
+Payload:  {"roomName":"815","type":"Suite","accessible":true,"image":"/images/room2.jpg","description":"Automated hybrid test suite room","features":["WiFi","TV","Safe"],"roomPrice":247}
+
+RESPONSE: HTTP 200
+Body:     {"success":true}

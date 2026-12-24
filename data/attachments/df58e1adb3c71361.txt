@@ -1,0 +1,4 @@
+NAVIGATE | /admin                       | http://localhost:8080/admin
+FILL     | Username [placeholder='Enter username'] | entered='admin'
+FILL     | Password [placeholder='Password'] | entered='***'
+CLICK    | Button 'Login'               | url=http://localhost:8080/admin

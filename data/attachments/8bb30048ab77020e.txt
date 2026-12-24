@@ -1,0 +1,5 @@
+REQUEST:  DELETE /api/room/4
+Payload:  (none)
+
+RESPONSE: HTTP 202
+Body:     (empty body)

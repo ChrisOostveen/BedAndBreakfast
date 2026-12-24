@@ -1,0 +1,3 @@
+Check:    Delete Room HTTP Status
+Expected: one of [200, 202, 204]
+Actual:   202

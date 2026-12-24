@@ -1,0 +1,3 @@
+Check:    Admin Auth Token
+Expected: non-blank value
+Actual:   6K3k*** (length=16)

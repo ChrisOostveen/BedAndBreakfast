@@ -1,0 +1,5 @@
+REQUEST:  POST /api/booking
+Payload:  {"roomid":5,"firstname":"","lastname":"de Vries","depositpaid":false,"bookingdates":{"checkin":[2027,1,8],"checkout":[2027,1,10]},"email":"not-an-email","phone":"123"}
+
+RESPONSE: HTTP 400
+Body:     {"errors":["Firstname should not be blank","size must be between 11 and 21","must be a well-formed email address","size must be between 3 and 18"]}

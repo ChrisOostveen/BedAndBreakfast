@@ -1,0 +1,5 @@
+REQUEST:  POST /api/room
+Payload:  {"roomName":"819","type":"Double","accessible":true,"image":"/images/room2.jpg","description":"Automated test room created via RestClient","features":["WiFi","TV","Safe"],"roomPrice":150}
+
+RESPONSE: HTTP 200
+Body:     {"success":true}

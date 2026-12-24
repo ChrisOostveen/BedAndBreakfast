@@ -1,0 +1,3 @@
+Check:           Login Button Remains Visible After Invalid Login
+Expected State:  Visible (Button 'Login' still displayed)
+Actual DOM Text: Login

@@ -1,0 +1,5 @@
+REQUEST:  POST /api/booking
+Payload:  {"roomid":4,"firstname":"Sanne","lastname":"Bakker","depositpaid":false,"bookingdates":{"checkin":[2027,1,4],"checkout":[2027,1,7]},"email":"sanne.bakker@example.nl","phone":"06987654321"}
+
+RESPONSE: HTTP 409
+Body:     {"error":"Failed to create booking"}

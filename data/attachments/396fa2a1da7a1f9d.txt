@@ -1,0 +1,5 @@
+REQUEST:  POST /api/booking
+Payload:  {"roomid":4,"firstname":"Jan","lastname":"de Vries","depositpaid":true,"bookingdates":{"checkin":[2027,1,3],"checkout":[2027,1,6]},"email":"jan.devries@example.nl","phone":"06123456789"}
+
+RESPONSE: HTTP 201
+Body:     {"bookingdates":{"checkin":"2027-01-03","checkout":"2027-01-06"},"bookingid":4,"depositpaid":true,"firstname":"Jan","lastname":"de Vries","roomid":4}

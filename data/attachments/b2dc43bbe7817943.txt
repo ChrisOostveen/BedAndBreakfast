@@ -1,0 +1,3 @@
+Check:           Contact Form Validation Alert
+Expected State:  Visible (Validation error messages visible)
+Actual DOM Text: Name may not be blank Subject may not be blank Email may not be blank Message may not be blank Subject must be between 5 and 100 characters. Message must be between 20 and 2000 characters. Phone may not be blank Phone must be between 11 and 21 characters.

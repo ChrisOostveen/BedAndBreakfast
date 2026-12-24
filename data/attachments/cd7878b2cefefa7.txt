@@ -1,0 +1,6 @@
+FILL     | Contact Name [ContactName]   | entered='Lotte Janssen'
+FILL     | Contact Email [ContactEmail] | entered='willem.bakker@example.nl'
+FILL     | Contact Phone [ContactPhone] | entered='06123456789'
+FILL     | Contact Subject [ContactSubject] | entered='Late Check-in Inquiry 904'
+FILL     | Contact Message [ContactDescription] | entered='Hello, could you confirm availability for two adults next month?'
+CLICK    | Button 'Submit'              | url=http://localhost:8080/

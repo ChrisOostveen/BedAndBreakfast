@@ -1,0 +1,3 @@
+Check:           Admin Room Listing Row
+Expected State:  Visible (Room row containing '816')
+Actual DOM Text: 816 Double true 210 WiFi, TV, Safe

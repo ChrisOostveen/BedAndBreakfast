@@ -1,0 +1,5 @@
+REQUEST:  POST /api/auth/login
+Payload:  {"username":"admin","password":"***"}
+
+RESPONSE: HTTP 200
+Body:     {"token":"VenRiMUVB9MiygXl"}

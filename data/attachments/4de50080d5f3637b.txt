@@ -1,0 +1,5 @@
+REQUEST:  GET /api/message
+Payload:  (none)
+
+RESPONSE: HTTP 200
+Body:     {"messages":[{"id":1,"name":"James Dean","read":false,"subject":"Booking enquiry"},{"id":2,"name":"Jan de Vries","read":false,"subject":"You have a new booking!"},{"id":3,"name":"Lotte Janssen","read":false,"subject":"Late Check-in Inquiry 904"}]}

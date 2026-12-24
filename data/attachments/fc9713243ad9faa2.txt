@@ -1,0 +1,3 @@
+Check:          Deleted Room Hidden in Admin UI
+Expected State: Hidden (Room row '816' removed from DOM)
+Actual State:   Hidden (0 visible matches)
