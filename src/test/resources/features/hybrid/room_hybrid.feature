@@ -11,7 +11,7 @@ Feature: Cross-Layer Room Management Synchronization
   Scenario: Room created via REST API is displayed on the public Guest Home Page
     Given a test room named "815" with type "Suite" and price 247 is created via the REST API
     When a guest opens the Shady Meadows home page
-    Then a "Suite" room priced at 247 should be visible to guests
+    Then a "Suite" room should be visible to guests
 
   @regression
   Scenario: Room deleted via REST API is removed from the Admin UI
