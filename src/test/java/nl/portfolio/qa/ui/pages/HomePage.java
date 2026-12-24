@@ -49,10 +49,10 @@ public class HomePage extends BasePage {
     }
 
     public Locator getRoomCardByTypeAndPrice(String roomType, int price) {
-        return page.locator(".room-card, .card").filter(
-                new Locator.FilterOptions().setHasText(roomType)
-        ).filter(
-                new Locator.FilterOptions().setHasText(String.valueOf(price))
-        ).first();
+        return page.locator("div")
+                .filter(new Locator.FilterOptions().setHasText(roomType))
+                .filter(new Locator.FilterOptions().setHasText(String.valueOf(price)))
+                .filter(new Locator.FilterOptions().setHas(page.getByText("Book now")))
+                .last();
     }
 }
