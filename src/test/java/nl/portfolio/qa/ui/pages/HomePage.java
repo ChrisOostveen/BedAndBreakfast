@@ -48,10 +48,9 @@ public class HomePage extends BasePage {
         return page.locator(".alert.alert-danger").first();
     }
 
-    public Locator getRoomCardByTypeAndPrice(String roomType, int price) {
+    public Locator getRoomCardByType(String roomType) {
         return page.locator("div")
-                .filter(new Locator.FilterOptions().setHasText(roomType))
-                .filter(new Locator.FilterOptions().setHasText(String.valueOf(price)))
+                .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(roomType))))
                 .filter(new Locator.FilterOptions().setHas(page.getByText("Book now")))
                 .last();
     }
