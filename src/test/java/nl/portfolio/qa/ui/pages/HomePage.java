@@ -48,7 +48,11 @@ public class HomePage extends BasePage {
         return page.locator(".alert.alert-danger").first();
     }
 
-    public Locator getRoomDescriptionText(String description) {
-        return page.getByText(description).first();
+    public Locator getRoomCardByTypeAndPrice(String roomType, int price) {
+        return page.locator(".room-card, .card").filter(
+                new Locator.FilterOptions().setHasText(roomType)
+        ).filter(
+                new Locator.FilterOptions().setHasText(String.valueOf(price))
+        ).first();
     }
 }

@@ -53,13 +53,12 @@ public class ContactUiSteps {
         );
     }
 
-    @Then("the room description {string} should be visible to guests")
-    public void roomDescriptionVisibleToGuests(String description) {
+    @Then("a {string} room priced at {int} should be visible to guests")
+    public void roomWithTypeAndPriceVisibleToGuests(String roomType, int price) {
         AssertionAudit.assertElementVisibleWithAudit(
-                "Guest Storefront Room Description",
-                description,
-                homePage.getRoomDescriptionText(description)
+                "Guest Storefront Room Card",
+                roomType + " room priced at " + price,
+                homePage.getRoomCardByTypeAndPrice(roomType, price)
         );
     }
-
 }

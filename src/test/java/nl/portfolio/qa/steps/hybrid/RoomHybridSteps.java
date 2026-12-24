@@ -48,18 +48,18 @@ public class RoomHybridSteps {
         assertThat(result.statusCode()).isIn(200, 201);
     }
 
-    @Given("a test room named {string} with description {string} is created via the REST API")
-    public void testRoomWithDescriptionCreatedViaApi(String roomName, String description) {
+    @Given("a test room named {string} with type {string} and price {int} is created via the REST API")
+    public void testRoomWithTypeAndPriceCreatedViaApi(String roomName, String roomType, int price) {
         authClient.loginAsAdmin();
         Room customRoom = new Room(
                 null,
                 roomName,
-                "Suite",
+                roomType,
                 true,
                 "/images/room2.jpg",
-                description,
+                "Automated hybrid test suite room",
                 java.util.List.of("WiFi", "TV", "Safe"),
-                240
+                price
         );
         ApiResult<Room> result = roomClient.createRoom(customRoom);
         AssertionAudit.assertInWithAudit("Create Custom Room HTTP Status", java.util.List.of(200, 201), result.statusCode());
